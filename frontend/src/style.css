@@ -1,0 +1,567 @@
+:root {
+  --bg-dark: #0f0f11;
+  --bg-card: #1c1c1f;
+  --bg-card-hover: #26262b;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a5;
+  
+  --accent-gym: #39FF14; /* Neon Green */
+  --accent-gym-glow: rgba(57, 255, 20, 0.4);
+  --accent-home: #00F0FF; /* Electric Blue */
+  --accent-home-glow: rgba(0, 240, 255, 0.4);
+  --accent-error: #FF3366; /* Red for mistakes */
+  
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  --nav-height: 70px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  -webkit-font-smoothing: antialiased;
+  
+  /* Sci-Fi HUD Grid Background with Dark Cyberpunk Image */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(15, 15, 17, 0.7), rgba(15, 15, 17, 0.9)),
+    url('/bg.png');
+  background-size: 40px 40px, 40px 40px, cover, cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.text-gradient-gym {
+  background: linear-gradient(90deg, #39FF14, #00FF85);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px var(--accent-gym-glow);
+  letter-spacing: 2px;
+}
+
+.text-gradient-home {
+  background: linear-gradient(90deg, #00F0FF, #0080FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 15px var(--accent-home-glow);
+  letter-spacing: 2px;
+}
+
+/* Navbar */
+.navbar {
+  height: var(--nav-height);
+  background-color: rgba(15, 15, 17, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.app-gym .navbar {
+  border-bottom: 2px solid var(--accent-gym-glow);
+}
+
+.app-home .navbar {
+  border-bottom: 2px solid var(--accent-home-glow);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+/* Toggle Switch */
+.env-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.05);
+  padding: 4px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.toggle-option {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-muted);
+}
+
+.toggle-option.active[data-env="gym"] {
+  background-color: rgba(57, 255, 20, 0.15);
+  color: var(--accent-gym);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+.toggle-option.active[data-env="home"] {
+  background-color: rgba(0, 240, 255, 0.15);
+  color: var(--accent-home);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Main Layout */
+.main-content {
+  flex: 1;
+  padding: 40px 0 80px;
+}
+
+.view-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.view-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.view-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  padding: 24px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  
+  /* Sci-Fi Slanted Corner */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,255,255,0.1);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background-color: var(--bg-card-hover);
+}
+
+/* Dynamic Border based on State */
+.app-gym .card:hover {
+  border-color: var(--accent-gym);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px var(--accent-gym-glow);
+  filter: drop-shadow(0 0 5px var(--accent-gym-glow));
+}
+
+.app-home .card:hover {
+  border-color: var(--accent-home);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px var(--accent-home-glow);
+  filter: drop-shadow(0 0 5px var(--accent-home-glow));
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Sci-Fi Body Map SVG */
+.body-map-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto;
+  max-width: 800px;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.muscle-path {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.app-gym .muscle-path:hover {
+  fill: var(--accent-gym-glow);
+  stroke: var(--accent-gym);
+  filter: drop-shadow(0 0 10px var(--accent-gym));
+}
+
+.app-home .muscle-path:hover {
+  fill: var(--accent-home-glow);
+  stroke: var(--accent-home);
+  filter: drop-shadow(0 0 10px var(--accent-home));
+}
+
+/* Sci-Fi HUD Text Display */
+.hud-display {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  height: 30px;
+  margin-bottom: 20px;
+  color: var(--accent-gym);
+  text-shadow: 0 0 8px var(--accent-gym-glow);
+}
+
+.app-home .hud-display {
+  color: var(--accent-home);
+  text-shadow: 0 0 8px var(--accent-home-glow);
+}
+
+.typewriter::after {
+  content: '|';
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Form Clinic Page */
+.card:hover .card-video-container video {
+  opacity: 1 !important;
+  transform: scale(1.05);
+}
+
+.clinic-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.media-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(255,255,255,0.1);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  font-family: var(--font-heading);
+}
+
+.clinic-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 24px;
+}
+
+.info-section {
+  background-color: var(--bg-card);
+  padding: 24px;
+  margin-bottom: 24px;
+  border-left: 4px solid rgba(255,255,255,0.1);
+  /* Sci-Fi cut corners for info sections */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  position: relative;
+}
+
+.info-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+}
+
+.info-section.posture {
+  border-left-color: var(--accent-gym);
+  background: linear-gradient(90deg, rgba(57, 255, 20, 0.05) 0%, transparent 100%);
+}
+
+.app-home .info-section.posture {
+  border-left-color: var(--accent-home);
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.05) 0%, transparent 100%);
+}
+
+.info-section.mistakes {
+  border-left-color: var(--accent-error);
+  background: linear-gradient(90deg, rgba(255, 51, 102, 0.05) 0%, transparent 100%);
+}
+
+.info-section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  margin-bottom: 12px;
+  padding-left: 24px;
+  position: relative;
+}
+
+.info-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-muted);
+}
+
+.info-list.mistakes-list li::before {
+  content: "×";
+  color: var(--accent-error);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.3s;
+}
+
+.app-gym .back-btn:hover {
+  background: var(--accent-gym-glow);
+  border-color: var(--accent-gym);
+  text-shadow: 0 0 5px #000;
+}
+
+.app-home .back-btn:hover {
+  background: var(--accent-home-glow);
+  border-color: var(--accent-home);
+  text-shadow: 0 0 5px #000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   AUTH PAGE & TRACKING UI
+   ========================================= */
+
+.sci-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 10px 15px;
+  font-family: var(--font-heading);
+  width: 100%;
+  outline: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sci-select {
+  background: #1c1c1f;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #ffffff;
+  padding: 10px 15px;
+  font-family: var(--font-heading);
+  width: 100%;
+  outline: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sci-select option {
+  background: #1c1c1f;
+  color: #ffffff;
+}
+
+/* Global safety net — all selects in the app get dark styling */
+select {
+  color-scheme: dark;
+}
+.sci-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 10px 15px;
+  font-family: var(--font-heading);
+  width: 100%;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.sci-input:focus {
+  border-color: var(--accent-gym);
+  box-shadow: 0 0 10px var(--accent-gym-glow);
+}
+
+.sci-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 10px 20px;
+  font-family: var(--font-heading);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sci-btn.small {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.sci-btn.outline {
+  background: transparent;
+  border: 1px solid white;
+}
+
+.app-gym .sci-btn:hover {
+  background: var(--accent-gym-glow);
+  border-color: var(--accent-gym);
+  text-shadow: 0 0 5px #000;
+}
+
+.app-home .sci-btn:hover {
+  background: var(--accent-home-glow);
+  border-color: var(--accent-home);
+  text-shadow: 0 0 5px #000;
+}
+
+.app-home .sci-input:focus {
+  border-color: var(--accent-home);
+  box-shadow: 0 0 10px var(--accent-home-glow);
+}
+
+/* Tracking active states */
+.app-gym .tracking-active { border-left: 3px solid var(--accent-gym); }
+.app-home .tracking-active { border-left: 3px solid var(--accent-home); }
+
+/* Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .clinic-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .view-header h1 {
+    font-size: 2rem;
+  }
+  
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+  
+  .toggle-option {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+  }
+}
